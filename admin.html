@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - View Responses</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f3f3f3; display:flex; justify-content:center; padding:20px; }
+.container { width:95%; max-width:1200px; background:#fff; padding:20px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+h1 { text-align:center; margin-bottom:20px; }
+table { width:100%; border-collapse:collapse; margin-bottom:15px; }
+th, td { border:1px solid #ccc; padding:8px; text-align:left; font-size:14px; vertical-align:top; }
+th { background:#f0f0f0; }
+.comment { color:red; font-weight:500; }
+button { padding:5px 10px; border:none; background:#e74c3c; color:white; border-radius:5px; cursor:pointer; }
+button:hover { background:#c0392b; }
+#backBtn { margin-top:15px; background:#4CAF50; }
+#backBtn:hover { background:#45a049; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Admin - All Responses</h1>
+
+  <h2>Section 1 (Questions 1-7)</h2>
+  <table id="section1Table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th><th>Q6</th><th>Q7</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Section 2 (Questions 8-15)</h2>
+  <table id="section2Table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Q8</th><th>Q9</th><th>Q10</th><th>Q11</th><th>Q12</th><th>Q13</th><th>Q14</th><th>Q15</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <button id="backBtn">Back to Homepage</button>
+</div>
+
+<script>
+function renderSectionTables() {
+  const allResponses = JSON.parse(localStorage.getItem('allResponses')) || [];
+  const tbody1 = document.querySelector('#section1Table tbody');
+  const tbody2 = document.querySelector('#section2Table tbody');
+  tbody1.innerHTML = '';
+  tbody2.innerHTML = '';
+
+  allResponses.forEach((resp,index)=>{
+    // Section 1
+    const tr1 = document.createElement('tr');
+    const numTd1 = document.createElement('td');
+    numTd1.textContent = index+1;
+    tr1.appendChild(numTd1);
+
+    for(let i=1;i<=7;i++){
+      const td = document.createElement('td');
+      const answer = resp['q'+i];
+      const comment = resp['q'+i+'Comment'];
+      td.innerHTML = answer + (comment ? '<br><span class="comment">'+comment+'</span>' : '');
+      tr1.appendChild(td);
+    }
+
+    const actionTd1 = document.createElement('td');
+    const delBtn1 = document.createElement('button');
+    delBtn1.textContent = 'Delete';
+    delBtn1.addEventListener('click', ()=>{
+      if(confirm('Delete this response?')){
+        allResponses.splice(index,1);
+        localStorage.setItem('allResponses', JSON.stringify(allResponses));
+        renderSectionTables();
+      }
+    });
+    actionTd1.appendChild(delBtn1);
+    tr1.appendChild(actionTd1);
+    tbody1.appendChild(tr1);
+
+    // Section 2
+    const tr2 = document.createElement('tr');
+    const numTd2 = document.createElement('td');
+    numTd2.textContent = index+1;
+    tr2.appendChild(numTd2);
+
+    for(let i=8;i<=15;i++){
+      const td = document.createElement('td');
+      const answer = resp['q'+i];
+      const comment = resp['q'+i+'Comment'];
+      td.innerHTML = answer + (comment ? '<br><span class="comment">'+comment+'</span>' : '');
+      tr2.appendChild(td);
+    }
+
+    const actionTd2 = document.createElement('td');
+    const delBtn2 = document.createElement('button');
+    delBtn2.textContent = 'Delete';
+    delBtn2.addEventListener('click', ()=>{
+      if(confirm('Delete this response?')){
+        allResponses.splice(index,1);
+        localStorage.setItem('allResponses', JSON.stringify(allResponses));
+        renderSectionTables();
+      }
+    });
+    actionTd2.appendChild(delBtn2);
+    tr2.appendChild(actionTd2);
+
+    tbody2.appendChild(tr2);
+  });
+}
+
+// Back to Homepage
+document.getElementById('backBtn').addEventListener('click', ()=>{
+  window.location.href = 'homepage.html'; // Replace 'index.html' with your homepage filename if different
+});
+
+// Initial render
+renderSectionTables();
+</script>
+</body>
+</html>

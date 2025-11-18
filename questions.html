@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpeakUp - Survey</title>
+<style>
+body { font-family: Arial,sans-serif; background:#f3f3f3; display:flex; justify-content:center; align-items:flex-start; min-height:100vh; margin:0; padding:20px 0; }
+.container { width:500px; background:#fff; padding:20px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:left; }
+h1 { text-align:center; font-size:24px; margin-bottom:20px; }
+h2 { font-size:20px; margin-bottom:10px; border-bottom:1px solid #ccc; padding-bottom:5px; }
+.question { margin-bottom:20px; }
+label { display:block; margin:5px 0; font-weight:500; }
+select, input[type="text"] { width:100%; padding:8px; border-radius:8px; border:1px solid #aaa; font-size:14px; margin-bottom:5px; }
+input[type="text"] { display:none; }
+button { width:100%; padding:10px; font-size:16px; border:none; background:#4CAF50; color:white; border-radius:10px; cursor:pointer; }
+button:hover { background:#45a049; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>SpeakUp Survey</h1>
+  <form id="surveyForm">
+
+    <!-- Section 1 -->
+    <h2>Section 1: General Satisfaction with School Facilities</h2>
+    <div id="section1"></div>
+
+    <!-- Section 2 -->
+    <h2>Section 2: Lessons and Learning Environment</h2>
+    <div id="section2"></div>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+const section1Questions = [
+  "1. I am satisfied with the overall condition of the school facilities.",
+  "2. The classrooms provide a comfortable and conducive environment for learning.",
+  "3. School resources (library, computer labs, sports facilities) meet my needs.",
+  "4. School facilities are well-maintained and clean.",
+  "5. The school grounds (hallways, parking spaces, outdoor areas) are safe and well-mainted.",
+  "6. The restrooms are cleans, function, and accessible at all times.",
+  "7. I feel that my suggestions about improving school facilities are heard and considered."
+];
+
+const section2Questions = [
+  "8. The lessons are engaging and help me understand the subjects better.",
+  "9. Teachers use methods that make learning enjoyable and effective.",
+  "10. I am satisfied with the availability of learning resources for my subjects (books, digital methods, handouts).",
+  "11. The schedule and timing of classes are convenient and support my learning.",
+  "12. I feel motivated to participate in classroom discussions and activities.",
+  "13. I receive helpful and timely feedback on my performance.",
+  "14. I feel comfortable asking questions or expressing my opinions in class.",
+  "15. I am given opportunities to provide feedback about the lessons I receieve."
+];
+
+function createQuestions(questions, containerId){
+  const container = document.getElementById(containerId);
+  questions.forEach((q,i)=>{
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    const qLabel = document.createElement('label');
+    qLabel.setAttribute('for','q'+(i+1 + (containerId==='section2'?5:0)));
+    qLabel.textContent = q;
+
+    const select = document.createElement('select');
+    select.id = 'q'+(i+1 + (containerId==='section2'?5:0));
+    select.required = true;
+    ['','Strongly Agree','Agree','Neutral','Disagree','Strongly Disagree'].forEach(opt=>{
+      const option = document.createElement('option');
+      option.value = opt;
+      option.textContent = opt === '' ? '--Select--' : opt;
+      select.appendChild(option);
+    });
+
+    const comment = document.createElement('input');
+    comment.type = 'text';
+    comment.id = select.id+'-comment';
+    comment.placeholder = "Please explain why you chose this";
+    comment.style.display = 'none';
+
+    select.addEventListener('change', ()=>{
+      if(select.value==='Disagree'||select.value==='Strongly Disagree'){ 
+        comment.style.display='block'; 
+        comment.required=true;
+      } else { 
+        comment.style.display='none'; 
+        comment.value=''; 
+        comment.required=false;
+      }
+    });
+
+    qDiv.appendChild(qLabel);
+    qDiv.appendChild(select);
+    qDiv.appendChild(comment);
+    container.appendChild(qDiv);
+  });
+}
+
+// Generate questions
+createQuestions(section1Questions,'section1');
+createQuestions(section2Questions,'section2');
+
+// Submit
+document.getElementById('surveyForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const response = {};
+  for(let i=1;i<=10;i++){
+    response['q'+i] = document.getElementById('q'+i).value;
+    response['q'+i+'Comment'] = document.getElementById('q'+i+'-comment').value;
+  }
+  let allResponses = JSON.parse(localStorage.getItem('allResponses')) || [];
+  allResponses.push(response);
+  localStorage.setItem('allResponses', JSON.stringify(allResponses));
+  alert('Your answers have been submitted!');
+  window.location.href='submitted.html';
+});
+</script>
+</body>
+</html>

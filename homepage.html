@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeakUp - Homepage</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 350px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      background: #ccc;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+    }
+
+    h1 { margin: 5px 0 15px; font-size: 24px; }
+
+    .guidelines { text-align: left; margin-bottom: 20px; }
+
+    .pin-input {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+      display: none; /* hidden initially */
+    }
+
+    .pin-input input {
+      width: 40px;
+      height: 40px;
+      text-align: center;
+      font-size: 20px;
+      border: 2px solid #aaa;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #45a049; }
+
+    .admin-link {
+      margin-top: 15px;
+      display: block;
+      font-size: 14px;
+      text-decoration: underline;
+      color: #333;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo"></div>
+    <h1>SpeakUp</h1>
+
+    <div class="guidelines">
+      <h3>Guidelines:</h3>
+      <p>1. Read the instructions shown on the homepage before starting.<br>
+         2. Answer each question honestly using the options: Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree.<br>
+         3. If you choose Disagree or Strongly Disagree, provide a short explanation of why or what needs improvement.<br>
+         4. Review your answers before submitting.<br>
+         5. Click Submit when you are done.<br>
+         6. Wait for the confirmation message: “Your answers have been submitted!”<br>
+         7. Answer respectfully, responsibly, and truthfully.</p>
+    </div>
+
+     <button onclick="window.location.href='questions.html'">I'm Ready!</button>
+
+    <h4 id="pin-title" style="margin-top:20px; display:none;">Enter PIN</h4>
+    <div id="pin-box" class="pin-input">
+      <input maxlength="1" id="pin1" />
+      <input maxlength="1" id="pin2" />
+      <input maxlength="1" id="pin3" />
+      <input maxlength="1" id="pin4" />
+      <button id="pin-submit">Enter</button>
+    </div>
+
+    <span class="admin-link">Admin Mode</span>
+  </div>
+
+  <script>
+    const adminLink = document.querySelector('.admin-link');
+    const pinTitle = document.getElementById('pin-title');
+    const pinBox = document.getElementById('pin-box');
+    const pinSubmit = document.getElementById('pin-submit');
+
+    // Show PIN input when Admin Mode clicked
+    adminLink.addEventListener('click', () => {
+      pinTitle.style.display = 'block';
+      pinBox.style.display = 'flex';
+    });
+
+    // Check PIN
+    pinSubmit.addEventListener('click', () => {
+      const pin = document.getElementById('pin1').value +
+                  document.getElementById('pin2').value +
+                  document.getElementById('pin3').value +
+                  document.getElementById('pin4').value;
+      const correctPin = '1234'; // Set your admin PIN here
+      if(pin === correctPin){
+        window.location.href = 'admin.html';
+      } else {
+        alert('Incorrect PIN!');
+      }
+    });
+  </script>
+</body>
+</html>
